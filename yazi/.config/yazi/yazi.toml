@@ -1,0 +1,10 @@
+[opener]
+open = [
+    { run = 'gio open "$@"', orphan = true, desc = "Open" }
+]
+
+[open]
+rules = [
+    { mime = "text/csv", use = "open" },
+    { mime = "*", use = "open" },
+]

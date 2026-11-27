@@ -124,6 +124,9 @@ exec swayidle -w \
     bindsym $mod+Shift+Down move down
     bindsym $mod+Shift+Up move up
     bindsym $mod+Shift+Right move right
+
+    # Send the focused window to the other monitor ($mod+m toggles back and forth)
+    bindsym $mod+m exec swaymsg move container to output $(swaymsg -t get_outputs -r | jq -r '.[]|select(.focused|not)|.name' | head -1)
 #
 # Workspaces:
 #
